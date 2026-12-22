@@ -6,6 +6,45 @@
 <style>
 :root{color-scheme:dark;--bg:#101113;--panel:#1a1c20;--panel2:#22252a;--line:#30343b;--muted:#9ba1aa;--text:#f4f5f6;--accent:#e7e9ec;--green:#73c99a;--red:#f18a8a}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}.wrap{max-width:760px;margin:auto;padding:22px 18px 48px}.top{display:flex;align-items:center;justify-content:space-between;margin:10px 0 28px}.brand{font-weight:800;letter-spacing:.08em}.flag{font-size:13px;color:var(--muted)}.hero{padding:24px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,#24272c,#17191d)}.eyebrow{font-size:12px;color:var(--muted);letter-spacing:.12em;text-transform:uppercase}.hero h1{font-size:32px;line-height:1.08;margin:12px 0}.hero p{color:#b6bbc3;line-height:1.55;margin:0}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.stat{background:#ffffff0b;border:1px solid #ffffff12;border-radius:16px;padding:12px}.stat b{display:block;font-size:20px}.stat span{font-size:11px;color:var(--muted)}h2{font-size:19px;margin:28px 0 14px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;text-align:left;color:var(--text);min-height:110px;transition:.18s}.tile:active{transform:scale(.98)}.tile .ico{font-size:22px}.tile b{display:block;margin:10px 0 4px}.tile small{color:var(--muted)}.wide{width:100%;padding:16px;border:0;border-radius:16px;background:#f1f2f3;color:#151619;font-weight:750;margin-top:14px}.muted{color:var(--muted);font-size:13px;line-height:1.5}.hidden{display:none!important}.bar{height:5px;border-radius:9px;background:#30343b;overflow:hidden;margin:16px 0}.bar i{display:block;height:100%;background:#dce0e5;width:0;transition:.25s}.question{padding:20px;border-radius:22px;background:var(--panel);border:1px solid var(--line);margin-top:16px}.qmeta{font-size:12px;color:var(--muted)}.question h2{font-size:20px;line-height:1.35;margin:14px 0 20px}.scene{width:100%;margin:16px 0 18px;border:1px solid #3a4048;border-radius:16px;overflow:hidden;background:#d9e0e3;aspect-ratio:16/9}.scene svg{display:block;width:100%;height:100%}.scene-note{font-size:11px;color:#929aa5;margin:-9px 0 14px}.answer{width:100%;text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:15px;border-radius:14px;margin:6px 0}.answer.correct{border-color:var(--green);background:#173025}.answer.wrong{border-color:var(--red);background:#351f22}.explain{margin-top:14px;padding:14px;border-radius:14px;background:#ffffff0a;color:#c5cad1;line-height:1.5}.back{background:none;border:0;color:var(--muted);padding:8px 0}.foot{margin-top:30px;color:#777e88;font-size:11px;line-height:1.5}@media(max-width:420px){.hero h1{font-size:28px}.wrap{padding:16px 14px 36px}}
+
+/* Exam interface */
+.wrap{max-width:900px;margin:auto;padding:18px 16px 34px}
+.top{margin:8px 0 22px}
+#quiz{padding-bottom:92px}
+.exam-head{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:15px 18px;border:1px solid var(--line);border-radius:20px;background:#15171b;margin:10px 0 14px}
+.exam-clock{font-size:18px;font-weight:750;white-space:nowrap;font-variant-numeric:tabular-nums}
+.exam-progress{height:8px;flex:1;background:#292d34;border-radius:20px;overflow:hidden}
+.exam-progress i{display:block;height:100%;width:0;background:#39bd91;border-radius:20px;transition:width .25s}
+.exam-count{font-size:14px;color:#dce0e5;white-space:nowrap}
+.question{padding:20px 20px 18px;border-radius:24px;background:linear-gradient(145deg,#191c21,#15171b);border:1px solid #303640;margin-top:0;box-shadow:0 16px 38px #0003}
+.qmeta{font-size:12px;color:#9da6b2;letter-spacing:.07em}
+.question h2{font-size:clamp(20px,3vw,26px);line-height:1.22;letter-spacing:-.025em;margin:12px 0 17px;font-weight:780}
+.scene{width:100%;margin:0 0 15px;border:1px solid #3a424c;border-radius:15px;overflow:hidden;background:#aebfc2;aspect-ratio:2.28/1;box-shadow:inset 0 0 0 1px #ffffff12}
+.scene svg{display:block;width:100%;height:100%}
+.scene-note{display:none}
+.answer{display:flex;align-items:center;gap:13px;width:100%;min-height:54px;text-align:left;background:linear-gradient(110deg,#20242b,#1b1f25);border:1px solid #343b46;color:#f1f3f5;padding:11px 15px;border-radius:15px;margin:7px 0;font-size:15px;line-height:1.35;transition:border-color .15s,background .15s,transform .15s}
+.answer:before{content:"";width:20px;height:20px;flex:0 0 20px;border:2px solid #87919f;border-radius:50%;box-shadow:inset 0 0 0 4px transparent}
+.answer:active{transform:scale(.994)}
+.answer:disabled{opacity:1;cursor:default}
+.answer.correct:before{border-color:#73c99a;background:#73c99a;box-shadow:inset 0 0 0 4px #20242b}
+.answer.wrong:before{border-color:#f18a8a;background:#f18a8a;box-shadow:inset 0 0 0 4px #20242b}
+.exam-actions{position:sticky;bottom:0;z-index:5;display:flex;justify-content:space-between;gap:14px;padding:13px 15px calc(13px + env(safe-area-inset-bottom));margin:16px -6px 0;border:1px solid #303640;border-radius:20px;background:#101216ed;backdrop-filter:blur(16px)}
+.exam-actions button{width:auto;min-width:145px;margin:0;padding:14px 22px;border-radius:16px;font-weight:750}
+.exam-actions .back{background:#242932;border:1px solid #424b59;color:#f0f2f5}
+.exam-actions .wide{background:linear-gradient(135deg,#23795c,#185a47);border:1px solid #3a9a77;color:white}
+#next:disabled{opacity:.55}
+@media(max-width:560px){
+ .wrap{padding:12px 10px 26px}.top{margin:5px 3px 14px}
+ .exam-head{gap:9px;padding:12px 11px;border-radius:16px}
+ .exam-clock{font-size:14px}.exam-count{font-size:11px}
+ .question{padding:15px 12px 13px;border-radius:19px}
+ .question h2{font-size:19px;margin:10px 0 13px}
+ .scene{aspect-ratio:1.75/1;border-radius:12px;margin-bottom:12px}
+ .answer{min-height:48px;padding:10px 11px;font-size:13px;border-radius:12px;gap:10px}
+ .answer:before{width:19px;height:19px;flex-basis:19px}
+ .exam-actions{margin:12px -2px 0;padding:10px 9px calc(10px + env(safe-area-inset-bottom));gap:9px;border-radius:16px}
+ .exam-actions button{min-width:0;flex:1;padding:13px 10px;font-size:14px}
+}
 </style></head>
 <body><main class="wrap">
 <header class="top"><div class="brand">BEL<span style="color:#9ba1aa">PDD</span></div><div class="flag">🇧🇾 РЕСПУБЛИКА БЕЛАРУСЬ</div></header>
@@ -24,7 +63,7 @@
 <button class="tile" style="width:100%;margin-top:10px;min-height:auto" onclick="startMistakes()">↻ Повторить мои ошибки</button>
 <p class="foot">Учебный тренажёр. Вопросы являются авторскими и не выдаются за официальные экзаменационные билеты ГАИ. Сверяйте правила с действующей редакцией законодательства Беларуси.</p>
 </section>
-<section id="quiz" class="hidden"><button class="back" onclick="goHome()">← На главную</button><div class="qmeta" id="mode"></div><div class="bar"><i id="progress"></i></div><div class="qmeta" id="counter"></div><article class="question"><div class="qmeta" id="category"></div><div class="scene" id="scene" role="img" aria-label="Иллюстрация дорожной ситуации"></div><div class="scene-note">Схема дорожной ситуации · условное изображение</div><h2 id="prompt"></h2><div id="answers"></div><div id="explanation" class="explain hidden"></div><button id="next" class="wide hidden" onclick="nextQuestion()">Далее</button></article></section>
+<section id="quiz" class="hidden"><div class="exam-head"><div class="exam-clock" id="clock">15:00</div><div class="exam-progress"><i id="progress"></i></div><div class="exam-count" id="counter">Вопрос 1 из 10</div></div><div class="qmeta" id="mode" style="margin:0 4px 10px"></div><article class="question"><div class="qmeta" id="category"></div><h2 id="prompt"></h2><div class="scene" id="scene" role="img" aria-label="Иллюстрация дорожной ситуации"></div><div id="answers"></div><div id="explanation" class="explain hidden"></div></article><div class="exam-actions"><button class="back" onclick="goHome()">← На главную</button><button id="next" class="wide" disabled onclick="nextQuestion()">Ответить →</button></div></section>
 <section id="result" class="hidden"><div class="hero"><div class="eyebrow">Результат тренировки</div><h1 id="resultTitle">Готово!</h1><p id="resultText"></p><div class="stats"><div class="stat"><b id="resultCorrect">0</b><span>верно</span></div><div class="stat"><b id="resultWrong">0</b><span>ошибок</span></div><div class="stat"><b id="resultPercent">0%</b><span>результат</span></div></div></div><button class="wide" onclick="goHome()">На главную</button><button class="tile" style="width:100%;margin-top:10px" onclick="startMistakes()">Разобрать ошибки</button></section>
 </main>
 <script>
@@ -54,47 +93,108 @@ function startExam(){const road=bank.filter(x=>['basics','signs','cross','maneuv
 function startMistakes(){queue=bank.filter(x=>errors.includes(x.id));if(!queue.length){alert('Ошибок пока нет — отлично!');return}begin('Работа над ошибками')}
 function begin(label){if(examTimer){clearInterval(examTimer);examTimer=null}if(!queue.length){alert('В этой теме пока нет вопросов.');return}idx=0;correct=0;wrong=0;mode=label;if(!label.startsWith('Экзамен ГАИ'))examMode=false;show('quiz');render();if(examMode){examTimer=setInterval(()=>{examSeconds--;if(examSeconds<=0){examSeconds=0;clearInterval(examTimer);examTimer=null;showResult(true)}else updateExamClock()},1000)}}
 function sceneSvg(q){
-const configs={
-1:{sign:'none',mark:'dash',cars:'two',extra:'start',sky:'city'},
-2:{sign:'police',mark:'dash',cars:'one',extra:'police',sky:'city'},
-3:{sign:'yield',mark:'dash',cars:'two',extra:'priority',sky:'city'},
-4:{sign:'none',mark:'solid',cars:'one',extra:'solid',sky:'suburb'},
-5:{sign:'none',mark:'dash',cars:'two',extra:'right',sky:'city'},
-6:{sign:'traffic',mark:'dash',cars:'two',extra:'left',sky:'city'},
-7:{sign:'speed',mark:'dash',cars:'three',extra:'weather',sky:'suburb'},
-8:{sign:'crossing',mark:'zebra',cars:'one',extra:'park',sky:'city'},
-9:{sign:'warning',mark:'dash',cars:'two',extra:'broken',sky:'suburb'},
-13:{sign:'none',mark:'center',cars:'two',extra:'overtake',sky:'suburb'},
-14:{sign:'crossing',mark:'zebra',cars:'one',extra:'pedestrian',sky:'city'},
-10:{sign:'none',mark:'dash',cars:'one',extra:'ambulance',sky:'suburb'},
-11:{sign:'none',mark:'dash',cars:'one',extra:'belt',sky:'city'},
-12:{sign:'warning',mark:'dash',cars:'one',extra:'broken',sky:'suburb'}
+const scenes={
+1:{kind:'start',caption:'Перед началом движения',sign:'none'},
+2:{kind:'officer',caption:'Сигнал регулировщика',sign:'none'},
+3:{kind:'yield',caption:'Уступите дорогу',sign:'yield'},
+4:{kind:'solid',caption:'Сплошная линия разметки',sign:'none'},
+5:{kind:'equal',caption:'Перекрёсток равнозначных дорог',sign:'none'},
+6:{kind:'left',caption:'Поворот налево на зелёный',sign:'traffic'},
+7:{kind:'rain',caption:'Выбор безопасной скорости',sign:'speed'},
+8:{kind:'zebra',caption:'Пешеходный переход',sign:'crossing'},
+9:{kind:'firstaid',caption:'Место дорожно-транспортного происшествия',sign:'warning'},
+10:{kind:'ambulance',caption:'Вызов экстренной помощи',sign:'none'},
+11:{kind:'belt',caption:'Ремень безопасности',sign:'none'},
+12:{kind:'fault',caption:'Техническая неисправность',sign:'warning'},
+13:{kind:'overtake',caption:'Безопасное выполнение обгона',sign:'none'},
+14:{kind:'pedestrian',caption:'Пешеход при повороте',sign:'crossing'}
 };
-const v=configs[q.id]||{sign:'none',mark:'dash',cars:'two',extra:'start',sky:'city'};
-const building=(x,h,w)=>'<rect x="'+x+'" y="'+(150-h)+'" width="'+w+'" height="'+h+'" rx="3" fill="#b9c3c4"/><g fill="#687b83">'+Array.from({length:Math.max(2,Math.floor(h/24))},(_,i)=>'<rect x="'+(x+10)+'" y="'+(158-h+i*24)+'" width="13" height="12" rx="1"/><rect x="'+(x+32)+'" y="'+(158-h+i*24)+'" width="13" height="12" rx="1"/>').join('')+'</g>';
-const car=(x,y,color,scale=1)=>'<g transform="translate('+x+' '+y+') scale('+scale+')"><rect x="-32" y="-13" width="64" height="27" rx="8" fill="'+color+'" stroke="#27343a" stroke-width="2"/><path d="M-19 -13 L-10 -25 L15 -25 L24 -13" fill="#a9c7d0" stroke="#27343a" stroke-width="2"/><circle cx="-20" cy="14" r="6" fill="#20282b"/><circle cx="20" cy="14" r="6" fill="#20282b"/></g>';
-const sign=v.sign==='yield'?'<path d="M650 65 L684 122 L616 122 Z" fill="#fff" stroke="#d33" stroke-width="9"/>':v.sign==='traffic'?'<rect x="628" y="52" width="40" height="104" rx="15" fill="#242b30"/><circle cx="648" cy="72" r="11" fill="#e84b4b"/><circle cx="648" cy="104" r="11" fill="#e6c44b"/><circle cx="648" cy="136" r="11" fill="#55b978"/>':v.sign==='speed'?'<circle cx="648" cy="93" r="37" fill="#fff" stroke="#d33" stroke-width="8"/><text x="648" y="103" font-size="27" text-anchor="middle" fill="#222" font-weight="bold">60</text>':v.sign==='crossing'?'<rect x="617" y="53" width="62" height="62" rx="5" fill="#2879b8"/><path d="M648 63 L670 84 L648 105 L626 84 Z" fill="#fff"/><path d="M648 72 v25 M638 85 h20" stroke="#2879b8" stroke-width="4"/>':v.sign==='police'?'<rect x="617" y="53" width="62" height="62" rx="6" fill="#2677b7"/><text x="648" y="91" text-anchor="middle" font-size="22" fill="white">ГАИ</text>':v.sign==='warning'?'<path d="M648 52 L690 126 L606 126 Z" fill="#f7d34d" stroke="#333" stroke-width="5"/><text x="648" y="111" text-anchor="middle" font-size="38" fill="#333">!</text>':'';
-const markings=v.mark==='solid'?'<path d="M398 185 V405" stroke="#fff" stroke-width="7"/>':v.mark==='zebra'?Array.from({length:7},(_,i)=>'<path d="M'+(300+i*35)+' 250 l-28 155 h22 l28 -155" fill="#fff"/>').join(''):v.mark==='center'?'<path d="M398 190 V405" stroke="#fff" stroke-width="5" stroke-dasharray="24 18"/>':'<path d="M398 190 V405" stroke="#fff" stroke-width="5" stroke-dasharray="24 18"/><path d="M250 290 H550" stroke="#fff" stroke-width="4" stroke-dasharray="20 14"/>';
-let extra='';
-if(v.extra==='pedestrian'||v.extra==='park')extra='<circle cx="520" cy="244" r="8" fill="#29343a"/><path d="M520 252 v35 m0 -22 l-13 13 m13 -13 l13 10 m-13 12 l-10 18 m10 -18 l12 18" stroke="#29343a" stroke-width="6" stroke-linecap="round"/>';
-if(v.extra==='ambulance')extra='<g transform="translate(520 265)"><rect x="-42" y="-18" width="84" height="36" rx="8" fill="#f3f4f2" stroke="#34434a" stroke-width="3"/><rect x="-7" y="-18" width="14" height="36" fill="#d84c4c"/><path d="M-15 0 H15 M0 -14 V14" stroke="#fff" stroke-width="5"/><circle cx="-25" cy="20" r="7" fill="#222"/><circle cx="25" cy="20" r="7" fill="#222"/></g>';
-if(v.extra==='belt')extra='<path d="M370 260 L425 330" stroke="#f5d35e" stroke-width="9"/><path d="M410 319 l20 18" stroke="#303b40" stroke-width="7"/>';
-if(v.extra==='solid')extra='<path d="M398 190 V405" stroke="#e9e9e9" stroke-width="9"/><path d="M430 190 V405" stroke="#f1d45a" stroke-width="3"/>';
-if(v.extra==='left')extra='<path d="M400 350 V290 Q400 260 365 260 H340" stroke="#f6d45c" stroke-width="10" fill="none"/><path d="M340 260 l20 -13 v26z" fill="#f6d45c"/>';
-if(v.extra==='right')extra='<path d="M390 350 V290 Q390 260 430 260 H460" stroke="#f6d45c" stroke-width="10" fill="none"/><path d="M460 260 l-20 -13 v26z" fill="#f6d45c"/>';
-if(v.extra==='overtake')extra='<path d="M340 350 Q320 280 350 230" stroke="#f6d45c" stroke-width="7" fill="none" stroke-dasharray="12 8"/><path d="M350 230 l-17 18 h25z" fill="#f6d45c"/>';
-if(v.extra==='priority')extra='<path d="M398 310 L398 245" stroke="#f6d45c" stroke-width="8"/><path d="M398 245 l-15 18 h30z" fill="#f6d45c"/>';
-if(v.extra==='police')extra=car(520,265,'#e9edf0',.85);
-if(v.extra==='weather')extra='<path d="M500 55 l-12 30 m42 -30 l-12 30 m42 -30 l-12 30" stroke="#6b9db4" stroke-width="5" stroke-linecap="round"/>';
-if(v.extra==='broken')extra='<path d="M510 255 l15 -13 l-4 18 l18 -8" stroke="#d34e4e" stroke-width="7" fill="none"/>';
-if(v.extra==='start')extra='<path d="M398 340 V280" stroke="#f6d45c" stroke-width="7"/>';
-return '<svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#9fc6d3"/><stop offset="1" stop-color="#e1e4dc"/></linearGradient></defs><rect width="760" height="420" fill="url(#sky)"/><circle cx="85" cy="65" r="27" fill="#f5d78c"/>'+building(20,125,125)+building(175,90,90)+building(545,100,95)+building(665,135,75)+'<rect y="150" width="760" height="270" fill="#7f9b72"/><rect y="210" width="760" height="210" fill="#414b50"/><path d="M0 210 H760 M0 400 H760" stroke="#d6d6c9" stroke-width="12"/><path d="M0 222 H760 M0 388 H760" stroke="#f4f0dc" stroke-width="3"/>'+markings+car(190,310,'#c74c45',.95)+car(560,230,'#e6e9e8',.8)+(v.cars==='three'?car(480,340,'#4c83a5',.8):'')+sign+extra+'<rect x="0" y="0" width="760" height="420" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="3"/></svg>';
+const s=scenes[q.id]||scenes[1];
+const common=`<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#83b5ca"/><stop offset="1" stop-color="#d9e1d8"/></linearGradient>
+<linearGradient id="road" x2="0" y2="1"><stop stop-color="#59636a"/><stop offset="1" stop-color="#30383e"/></linearGradient>
+<linearGradient id="glass" x2="0" y2="1"><stop stop-color="#d9edf0"/><stop offset="1" stop-color="#7197a5"/></linearGradient>
+<filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="900" height="400" fill="url(#sky)"/>
+<circle cx="115" cy="58" r="26" fill="#f7dda0" opacity=".85"/>
+<path d="M0 166 Q160 135 300 164 T600 158 T900 164 V230 H0Z" fill="#8ca17e"/>
+<g opacity=".98">
+<path d="M0 56 L150 42 L150 202 L0 202Z" fill="#c6c7bd"/><path d="M0 56 L150 42 L150 57 L0 71Z" fill="#aeb4b1"/>
+<path d="M20 78h28v27H20z M70 75h28v27H70z M112 72h25v27h-25z M20 124h28v27H20z M70 121h28v27H70z M112 118h25v27h-25z" fill="#66818a" stroke="#edf0e9" stroke-width="4"/>
+<path d="M750 47 L900 60 V202 H750Z" fill="#c9c7bc"/><path d="M750 47 L900 60 V74 L750 61Z" fill="#aeb4b1"/>
+<path d="M770 76h28v27h-28z M820 80h28v27h-28z M870 84h22v27h-22z M770 123h28v27h-28z M820 127h28v27h-28z M870 131h22v27h-22z" fill="#66818a" stroke="#edf0e9" stroke-width="4"/>
+</g>
+<g fill="#4d7452"><circle cx="222" cy="122" r="38"/><circle cx="270" cy="132" r="32"/><circle cx="648" cy="124" r="42"/><circle cx="700" cy="133" r="30"/></g>
+<g fill="#765e46"><path d="M244 132h9v70h-9z M675 139h9v64h-9z"/></g>
+<path d="M0 205 L900 205 L900 400 H0Z" fill="url(#road)"/>
+<path d="M0 205 H900" stroke="#e4e3d8" stroke-width="8"/>
+<path d="M0 214 H900" stroke="#f8f6e8" stroke-width="2" opacity=".7"/>
+<path d="M0 390 H900" stroke="#e5e3d9" stroke-width="8"/>
+<path d="M450 205 L450 400" stroke="#f6f1dc" stroke-width="4" stroke-dasharray="24 20" opacity=".8"/>
+<path d="M30 240 L210 400 M870 240 L690 400" stroke="#c4c9c5" stroke-width="3" opacity=".65"/>
+<g opacity=".8" fill="#f3f2e8"><path d="M70 274h95v5H70z M735 274h95v5h-95z"/></g>`;
+const car=(x,y,color,scale=1,angle=0)=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})" filter="url(#shadow)" opacity=".25"><ellipse cx="0" cy="28" rx="49" ry="12" fill="#111"/></g><g transform="translate(${x} ${y}) rotate(${angle}) scale(${scale})">
+<path d="M-45 8 Q-42 -12 -24 -16 L-12 -34 H22 L38 -14 Q48 -9 48 9 L42 21 H-42Z" fill="${color}" stroke="#202a30" stroke-width="3"/>
+<path d="M-18 -14 L-9 -29 H17 L29 -13Z" fill="url(#glass)" stroke="#35454d" stroke-width="2"/>
+<path d="M-39 4h78" stroke="#ffffff" stroke-opacity=".22" stroke-width="3"/>
+<circle cx="-29" cy="19" r="9" fill="#171c20" stroke="#92999b" stroke-width="3"/><circle cx="30" cy="19" r="9" fill="#171c20" stroke="#92999b" stroke-width="3"/>
+<rect x="-43" y="-1" width="7" height="8" rx="2" fill="#f6e2a2"/><rect x="37" y="-1" width="7" height="8" rx="2" fill="#e66e5e"/>
+</g>`;
+const sign=(type,x=790,y=112)=>{let face='';
+if(type==='yield')face='<path d="M0 -39 L39 31 H-39Z" fill="#fff" stroke="#d33d3d" stroke-width="9"/>';
+if(type==='crossing')face='<rect x="-31" y="-31" width="62" height="62" rx="3" fill="#2879b8" stroke="#fff" stroke-width="3"/><path d="M0 -20 L20 0 L0 20 L-20 0Z" fill="#fff"/><path d="M0 -13V13 M-8 0H8" stroke="#2879b8" stroke-width="4"/>';
+if(type==='speed')face='<circle r="37" fill="#fff" stroke="#d43b3b" stroke-width="8"/><text y="10" text-anchor="middle" font-size="27" font-weight="800" fill="#222">60</text>';
+if(type==='warning')face='<path d="M0 -40 L40 32 H-40Z" fill="#f5d44f" stroke="#333" stroke-width="5"/><text y="18" text-anchor="middle" font-size="40" font-weight="900" fill="#333">!</text>';
+return type==='none'?'':`<g transform="translate(${x} ${y})"><path d="M0 25V150" stroke="#4b5559" stroke-width="9"/><path d="M-5 25V150" stroke="#aab2b0" stroke-width="2"/>${face}</g>`;};
+let details='';
+if(s.kind==='start'){
+ details=car(430,316,'#c7d0d2',1.25)+car(230,260,'#4c7184',.8)+`<path d="M430 360V295" stroke="#f6d35c" stroke-width="8"/><path d="M430 286l-17 22h34z" fill="#f6d35c"/><g transform="translate(610 275)"><rect x="-50" y="-32" width="100" height="64" rx="10" fill="#303a40"/><path d="M-28 -8h56M-28 7h56" stroke="#e9ece8" stroke-width="4"/></g>`;
 }
-function render(){answered=false;const q=queue[idx];document.getElementById('mode').textContent=mode;document.getElementById('counter').textContent='ВОПРОС '+(idx+1)+' ИЗ '+queue.length+(examMode?' · '+formatClock(examSeconds):'');document.getElementById('progress').style.width=(idx/queue.length*100)+'%';document.getElementById('category').textContent=q.name.toUpperCase();document.getElementById('prompt').textContent=q.q;document.getElementById('scene').innerHTML=sceneSvg(q);document.getElementById('explanation').classList.add('hidden');document.getElementById('next').classList.add('hidden');const root=document.getElementById('answers');root.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'.  '+a;b.onclick=()=>choose(i,b);root.appendChild(b)})}
+if(s.kind==='officer'){
+ details=car(245,302,'#c64e46',1)+`<g transform="translate(620 240)"><circle cy="-55" r="17" fill="#d9aa87"/><path d="M-23 -34Q0 -48 23 -34L34 44H-34Z" fill="#263e5a"/><path d="M-2 -38L-52 -72" stroke="#d9aa87" stroke-width="11" stroke-linecap="round"/><path d="M-52 -72l-10 -13" stroke="#d9aa87" stroke-width="8" stroke-linecap="round"/><path d="M-28 -57h56" stroke="#e4e8eb" stroke-width="5"/><path d="M-20 -70h40" stroke="#18242b" stroke-width="8"/></g>`;
+}
+if(s.kind==='yield'){
+ details=car(245,300,'#4e8ba6',1.05)+car(630,248,'#d7d9d4',.82)+`<path d="M420 245l-22 28h44z" fill="#fff" stroke="#e0e0df" stroke-width="3"/><path d="M385 278h70" stroke="#fff" stroke-width="7"/>`;
+}
+if(s.kind==='solid'){
+ details=car(270,315,'#b84d43',1.05)+`<path d="M510 208V395" stroke="#f5f2e6" stroke-width="10"/><path d="M535 208V395" stroke="#f5d65e" stroke-width="3"/><path d="M570 275l35 0" stroke="#f5d65e" stroke-width="7"/>`;
+}
+if(s.kind==='equal'){
+ details=car(270,300,'#b84d43',1)+car(630,250,'#4b86a3',.9)+`<path d="M450 205v195" stroke="#fff" stroke-width="4" stroke-dasharray="18 15"/><path d="M260 255h380" stroke="#fff" stroke-width="4" stroke-dasharray="18 15"/><path d="M450 292l-15 -18h30z" fill="#f5d65e"/><path d="M560 255l-18 -15v30z" fill="#f5d65e"/>`;
+}
+if(s.kind==='left'){
+ details=car(280,305,'#c54d43',1.1)+car(630,264,'#d7d9d4',.9,-90)+`<path d="M450 365V310Q450 274 410 274H365" fill="none" stroke="#f5d65e" stroke-width="10" stroke-linecap="round"/><path d="M358 274l24 -16v32z" fill="#f5d65e"/><path d="M450 215v165" stroke="#fff" stroke-width="4" stroke-dasharray="18 15"/><g transform="translate(780 90)"><rect x="-22" y="-42" width="44" height="96" rx="13" fill="#20282d" stroke="#d6dbd9" stroke-width="3"/><circle cy="-23" r="10" fill="#d84e48"/><circle cy="5" r="10" fill="#e6c84c"/><circle cy="32" r="10" fill="#53bd7c"/></g>`;
+}
+if(s.kind==='rain'){
+ details=car(350,306,'#527d9b',1.05)+`<g stroke="#6b9eb6" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M80 55l-16 30m90 -30l-16 30m90 -30l-16 30m500 -30l-16 30m70 -30l-16 30"/></g><path d="M130 360q40 -15 80 0t80 0t80 0" stroke="#a8d4e0" stroke-width="4" fill="none"/>`;
+}
+if(s.kind==='zebra'||s.kind==='pedestrian'){
+ details=car(250,300,'#c44c45',1)+Array.from({length:8},(_,i)=>`<path d="M${510+i*27} 235l-24 140h16l24 -140z" fill="#f5f3e8"/>`).join('')+`<g transform="translate(675 240)"><circle cy="-27" r="10" fill="#242b2e"/><path d="M0 -15v43m0 -28l-18 17m18 -17l17 12m-17 16l-14 28m14 -28l18 28" stroke="#242b2e" stroke-width="8" stroke-linecap="round"/></g>`;
+}
+if(s.kind==='firstaid'){
+ details=car(265,300,'#aeb9be',1)+`<g transform="translate(620 300)"><circle cy="-34" r="13" fill="#d6aa8a"/><path d="M-25 -18h50l16 55h-82z" fill="#344c60"/><path d="M0 -4v26m-13 -13h26" stroke="#fff" stroke-width="7"/><path d="M-65 55h130" stroke="#e7e8e4" stroke-width="5"/></g><path d="M545 210l55 55m-55 0l55 -55" stroke="#e6d4a0" stroke-width="4"/>`;
+}
+if(s.kind==='ambulance'){
+ details=car(390,300,'#f1f1ed',1.25)+`<rect x="350" y="263" width="80" height="8" fill="#d44848"/><path d="M390 277v28m-14 -14h28" stroke="#d44848" stroke-width="7"/><path d="M385 250h10" stroke="#e74d4d" stroke-width="8"/><g fill="#d6e8ed"><rect x="365" y="276" width="18" height="15" rx="2"/><rect x="400" y="276" width="18" height="15" rx="2"/></g>`;
+}
+if(s.kind==='belt'){
+ details=`<rect x="180" y="190" width="540" height="210" rx="90" fill="#26333b" stroke="#68747a" stroke-width="7"/><path d="M230 210q-50 80 0 160M670 210q50 80 0 160" fill="none" stroke="#53616a" stroke-width="14"/><circle cx="450" cy="285" r="65" fill="#161c21" stroke="#87939a" stroke-width="12"/><path d="M410 230L495 340" stroke="#e9bd50" stroke-width="14"/><path d="M485 330l24 17" stroke="#c5cbd0" stroke-width="16" stroke-linecap="round"/><rect x="480" y="325" width="28" height="22" rx="5" fill="#d2a943"/>`;
+}
+if(s.kind==='fault'){
+ details=car(360,300,'#bd4b43',1.1)+`<g transform="translate(650 285)"><circle r="44" fill="#f0d34f" stroke="#343b3e" stroke-width="5"/><path d="M-20 0h40M0 -20v40" stroke="#343b3e" stroke-width="8"/><path d="M-52 62l18 -24 15 18 18 -25 20 24 20 -18" stroke="#e6e9e5" stroke-width="5" fill="none"/></g>`;
+}
+if(s.kind==='overtake'){
+ details=car(265,320,'#4c829b',1)+car(510,280,'#c64e43',.92)+`<path d="M330 360Q360 290 425 245" fill="none" stroke="#f4d45d" stroke-width="9" stroke-dasharray="17 11"/><path d="M425 245l-29 5 17 23z" fill="#f4d45d"/><path d="M450 215v185" stroke="#f5f2e6" stroke-width="4" stroke-dasharray="20 18"/>`;
+}
+const title=`<rect x="18" y="16" width="auto" height="0" fill="none"/>`;
+return `<svg viewBox="0 0 900 400" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${common}${details}${sign(s.sign)}<rect x="0" y="0" width="900" height="400" fill="none" stroke="#fff" stroke-opacity=".12" stroke-width="2"/></svg>`;
+}
+function sceneCaption(q){const labels={1:'Автомобиль перед началом движения',2:'Сотрудник ГАИ регулирует движение',3:'Знак уступить дорогу и пересекающий перекрёсток автомобиль',4:'Сплошная линия дорожной разметки',5:'Перекрёсток равнозначных дорог и помеха справа',6:'Поворот налево на зелёный сигнал со встречным автомобилем',7:'Дождливая дорога и ограничение скорости',8:'Пешеходный переход и автомобиль',9:'Дорожно-транспортное происшествие и пострадавший',10:'Автомобиль скорой медицинской помощи',11:'Ремень безопасности в салоне автомобиля',12:'Автомобиль с технической неисправностью',13:'Ситуация безопасного обгона',14:'Пешеход на переходе при повороте'};return labels[q.id]||'Дорожная ситуация'}\nfunction render(){answered=false;const q=queue[idx];document.getElementById('mode').textContent=mode;document.getElementById('counter').textContent='Вопрос '+(idx+1)+' из '+queue.length;document.getElementById('clock').textContent=examMode?formatClock(examSeconds):'Тренировка';document.getElementById('progress').style.width=(idx/queue.length*100)+'%';document.getElementById('category').textContent=q.name.toUpperCase();document.getElementById('prompt').textContent=q.q;document.getElementById('scene').innerHTML=sceneSvg(q);document.getElementById('scene').setAttribute('aria-label',sceneCaption(q));document.getElementById('explanation').classList.add('hidden');document.getElementById('next').disabled=true;document.getElementById('next').textContent='Ответить →';const root=document.getElementById('answers');root.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=String.fromCharCode(65+i)+'.  '+a;b.onclick=()=>choose(i,b);root.appendChild(b)})}
 async function saveAnswer(q,n){const tg=window.Telegram?.WebApp;if(!tg?.initData)return;try{await fetch('/api/answer',{method:'POST',headers:{'Content-Type':'application/json','X-Telegram-Init-Data':tg.initData},body:JSON.stringify({question_id:q.id,topic:q.t,selected_answer:n,correct_answer:q.ok,mode})})}catch(e){console.warn('BelPDD sync failed',e)}}
 function formatClock(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
-function updateExamClock(){const c=document.getElementById('counter');if(c)c.textContent='ВОПРОС '+(idx+1)+' ИЗ '+queue.length+' · '+formatClock(examSeconds)}
-async function choose(n,btn){if(answered)return;answered=true;const q=queue[idx],all=[...document.querySelectorAll('.answer')];all.forEach((b,i)=>{b.disabled=true;if(i===q.ok)b.classList.add('correct')});if(n===q.ok){correct++;stats.correct++}else{wrong++;btn.classList.add('wrong');if(!errors.includes(q.id))errors.push(q.id)}stats.done++;const ex=document.getElementById('explanation');ex.textContent=(n===q.ok?'Верно. ':'Неверно. ')+q.e;ex.classList.remove('hidden');document.getElementById('next').classList.remove('hidden');document.getElementById('next').textContent=idx===queue.length-1?'Завершить':'Следующий вопрос';updateStats();await saveAnswer(q,n)}
+function updateExamClock(){const c=document.getElementById('clock');if(c)c.textContent=formatClock(examSeconds)}
+async function choose(n,btn){if(answered)return;answered=true;const q=queue[idx],all=[...document.querySelectorAll('.answer')];all.forEach((b,i)=>{b.disabled=true;if(i===q.ok)b.classList.add('correct')});if(n===q.ok){correct++;stats.correct++}else{wrong++;btn.classList.add('wrong');if(!errors.includes(q.id))errors.push(q.id)}stats.done++;const ex=document.getElementById('explanation');ex.textContent=(n===q.ok?'Верно. ':'Неверно. ')+q.e;ex.classList.remove('hidden');document.getElementById('next').disabled=false;document.getElementById('next').textContent=idx===queue.length-1?'Завершить →':'Следующий вопрос →';updateStats();await saveAnswer(q,n)}
 function nextQuestion(){idx++;if(idx<queue.length){render();return}showResult()}
 function showResult(timeExpired=false){if(timeExpired){wrong+=Math.max(0,queue.length-idx-(answered?1:0));}if(examTimer){clearInterval(examTimer);examTimer=null}show('result');const total=queue.length,p=Math.round(correct/total*100);document.getElementById('resultTitle').textContent=examMode?(wrong<=1&&!timeExpired?'Экзамен предварительно сдан':'Экзамен не сдан'):'Тренировка завершена';document.getElementById('resultText').textContent=(timeExpired?'Время вышло. ':'')+'Разобрано вопросов: '+total+'. '+(wrong?'Повтори ошибки и попробуй ещё раз.':'Отличная работа!');document.getElementById('resultCorrect').textContent=correct;document.getElementById('resultWrong').textContent=wrong;document.getElementById('resultPercent').textContent=p+'%';updateStats()}
 async function loadCloudProgress(){const tg=window.Telegram?.WebApp;if(!tg?.initData)return;try{const r=await fetch('/api/progress',{headers:{'X-Telegram-Init-Data':tg.initData}});if(!r.ok)return;const d=await r.json();stats.done=Number(d.totals.answered||0);stats.correct=Number(d.totals.correct||0);errors=d.mistakes.map(x=>Number(x.question_id));updateStats()}catch(e){console.warn('BelPDD progress load failed',e)}}
